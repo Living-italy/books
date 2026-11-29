@@ -1,0 +1,1975 @@
+{
+ "istat": "018036",
+ "naam": "Castana",
+ "oppervlakte_km2": 5.34,
+ "gebouwen": 2022,
+ "punten": 179,
+ "midden": [
+  45.02236,
+  9.27845
+ ],
+ "bronnen": {
+  "gebouwen en voorzieningen": "OpenStreetMap-bijdragers (ODbL), uitsnede 2026-11",
+  "apotheken": "Ministero della Salute, elenco farmacie (open data)",
+  "spoedeisende hulp": "Ministero della Salute, strutture di ricovero, gecontroleerd met OpenStreetMap",
+  "scholen": "Ministero dell'Istruzione, anagrafe scuole statali (alleen staatsscholen); kleuterscholen aangevuld uit OpenStreetMap",
+  "gemeentegrens": "ISTAT, confini amministrativi 1 gennaio 2026",
+  "rijtijden": "OSRM op het OSM-wegennet, auto, zonder file"
+ },
+ "soorten": [
+  {
+   "id": "spoedeisende_hulp",
+   "label": "Spoedeisende hulp (pronto soccorso)",
+   "groep": "zorg",
+   "min": 9.6,
+   "mediaan": 13.8,
+   "max": 17.0,
+   "km_mediaan": 9.5,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "Nuovo Ospedale Di Broni E Stradella",
+    "aandeel": 100
+   },
+   "punt_max": [
+    45.0113,
+    9.27626
+   ],
+   "punt_min": [
+    45.04188,
+    9.27125
+   ]
+  },
+  {
+   "id": "apotheek",
+   "label": "Apotheek",
+   "groep": "zorg",
+   "min": 1.6,
+   "mediaan": 4.4,
+   "max": 7.9,
+   "km_mediaan": 2.0,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "Dispensario San Michele Di Dott. Giraldelli Barbara",
+    "aandeel": 66
+   },
+   "punt_max": [
+    45.0123,
+    9.29175
+   ],
+   "punt_min": [
+    45.02413,
+    9.28689
+   ]
+  },
+  {
+   "id": "huisarts",
+   "label": "Huisarts of medisch centrum",
+   "groep": "zorg",
+   "min": 6.3,
+   "mediaan": 11.4,
+   "max": 15.9,
+   "km_mediaan": 7.4,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "Poliambulatori Medici Broni",
+    "aandeel": 100
+   },
+   "punt_max": [
+    45.01101,
+    9.29218
+   ],
+   "punt_min": [
+    45.04188,
+    9.27125
+   ]
+  },
+  {
+   "id": "tandarts",
+   "label": "Tandarts",
+   "groep": "zorg",
+   "min": 5.4,
+   "mediaan": 10.5,
+   "max": 15.4,
+   "km_mediaan": 6.8,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "Studio dentistico Manuel Bertone",
+    "aandeel": 89
+   },
+   "punt_max": [
+    45.0152,
+    9.29428
+   ],
+   "punt_min": [
+    45.04188,
+    9.27125
+   ]
+  },
+  {
+   "id": "supermarkt",
+   "label": "Supermarkt",
+   "groep": "winkels",
+   "min": 1.6,
+   "mediaan": 6.8,
+   "max": 10.1,
+   "km_mediaan": 3.0,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "Gulliver",
+    "aandeel": 87
+   },
+   "punt_max": [
+    45.02187,
+    9.26862
+   ],
+   "punt_min": [
+    45.01845,
+    9.29827
+   ]
+  },
+  {
+   "id": "winkel",
+   "label": "Levensmiddelenwinkel, bakker of slager",
+   "groep": "winkels",
+   "min": 0.1,
+   "mediaan": 1.8,
+   "max": 6.9,
+   "km_mediaan": 1.0,
+   "binnen": 1,
+   "dichtstbij": {
+    "naam": "",
+    "aandeel": 93
+   },
+   "punt_max": [
+    45.03151,
+    9.26272
+   ],
+   "punt_min": [
+    45.02191,
+    9.27955
+   ]
+  },
+  {
+   "id": "bar",
+   "label": "Bar of café",
+   "groep": "dagelijks leven",
+   "min": 0.1,
+   "mediaan": 2.1,
+   "max": 6.7,
+   "km_mediaan": 1.1,
+   "binnen": 1,
+   "dichtstbij": {
+    "naam": "La botta di castana",
+    "aandeel": 85
+   },
+   "punt_max": [
+    45.01582,
+    9.29556
+   ],
+   "punt_min": [
+    45.02604,
+    9.27314
+   ]
+  },
+  {
+   "id": "restaurant",
+   "label": "Restaurant of pizzeria",
+   "groep": "dagelijks leven",
+   "min": 0.1,
+   "mediaan": 3.2,
+   "max": 7.2,
+   "km_mediaan": 1.5,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "Osteria Mondo Piccolo",
+    "aandeel": 50
+   },
+   "punt_max": [
+    45.02875,
+    9.28232
+   ],
+   "punt_min": [
+    45.01845,
+    9.29827
+   ]
+  },
+  {
+   "id": "geldautomaat",
+   "label": "Bank of geldautomaat",
+   "groep": "dagelijks leven",
+   "min": 5.0,
+   "mediaan": 8.4,
+   "max": 12.1,
+   "km_mediaan": 5.3,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "BancoPosta",
+    "aandeel": 53
+   },
+   "punt_max": [
+    45.02187,
+    9.26862
+   ],
+   "punt_min": [
+    45.01845,
+    9.29827
+   ]
+  },
+  {
+   "id": "post",
+   "label": "Postkantoor",
+   "groep": "dagelijks leven",
+   "min": 5.0,
+   "mediaan": 8.9,
+   "max": 12.7,
+   "km_mediaan": 5.3,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "Poste Italiane - Santa Maria della Versa",
+    "aandeel": 63
+   },
+   "punt_max": [
+    45.01914,
+    9.26984
+   ],
+   "punt_min": [
+    45.01845,
+    9.29827
+   ]
+  },
+  {
+   "id": "tankstation",
+   "label": "Tankstation",
+   "groep": "dagelijks leven",
+   "min": 2.7,
+   "mediaan": 6.2,
+   "max": 8.5,
+   "km_mediaan": 3.8,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "Keropetrol",
+    "aandeel": 73
+   },
+   "punt_max": [
+    45.01547,
+    9.27491
+   ],
+   "punt_min": [
+    45.01845,
+    9.29827
+   ]
+  },
+  {
+   "id": "kinderopvang",
+   "label": "Kinderopvang (asilo nido, 0 tot 3 jaar)",
+   "groep": "scholen",
+   "min": 28.3,
+   "mediaan": 31.8,
+   "max": 35.0,
+   "km_mediaan": 21.5,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "",
+    "aandeel": 48
+   },
+   "punt_max": [
+    45.02187,
+    9.26862
+   ],
+   "punt_min": [
+    45.04188,
+    9.27125
+   ]
+  },
+  {
+   "id": "kleuterschool",
+   "label": "Kleuterschool (scuola dell'infanzia, 3 tot 6 jaar)",
+   "groep": "scholen",
+   "min": 0.1,
+   "mediaan": 2.4,
+   "max": 6.9,
+   "km_mediaan": 1.3,
+   "binnen": 1,
+   "dichtstbij": {
+    "naam": "Scuola Infanzia Castana",
+    "aandeel": 97
+   },
+   "punt_max": [
+    45.01678,
+    9.2951
+   ],
+   "punt_min": [
+    45.02551,
+    9.27563
+   ]
+  },
+  {
+   "id": "basisschool",
+   "label": "Basisschool (scuola primaria, 6 tot 11 jaar)",
+   "groep": "scholen",
+   "min": 3.2,
+   "mediaan": 8.0,
+   "max": 9.9,
+   "km_mediaan": 4.9,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "Sc. Prim. Canneto Pavese",
+    "aandeel": 66
+   },
+   "punt_max": [
+    45.02187,
+    9.26862
+   ],
+   "punt_min": [
+    45.04188,
+    9.27125
+   ]
+  },
+  {
+   "id": "middelbare_school",
+   "label": "Middenschool (scuola secondaria di primo grado, 11 tot 14 jaar)",
+   "groep": "scholen",
+   "min": 3.2,
+   "mediaan": 8.0,
+   "max": 9.9,
+   "km_mediaan": 5.1,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "Scuola Sec. Canneto Pavese",
+    "aandeel": 61
+   },
+   "punt_max": [
+    45.02187,
+    9.26862
+   ],
+   "punt_min": [
+    45.04188,
+    9.27125
+   ]
+  },
+  {
+   "id": "bovenbouw",
+   "label": "Bovenbouw (liceo, technisch of beroepsonderwijs, 14 tot 19 jaar)",
+   "groep": "scholen",
+   "min": 7.3,
+   "mediaan": 12.1,
+   "max": 14.5,
+   "km_mediaan": 7.7,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "Liceo Scientifico Golgi - Broni",
+    "aandeel": 73
+   },
+   "punt_max": [
+    45.01378,
+    9.28547
+   ],
+   "punt_min": [
+    45.04188,
+    9.27125
+   ]
+  },
+  {
+   "id": "station",
+   "label": "Treinstation",
+   "groep": "vervoer",
+   "min": 6.5,
+   "mediaan": 11.4,
+   "max": 14.0,
+   "km_mediaan": 7.4,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "Broni",
+    "aandeel": 69
+   },
+   "punt_max": [
+    45.01062,
+    9.28496
+   ],
+   "punt_min": [
+    45.04188,
+    9.27125
+   ]
+  },
+  {
+   "id": "snelweg",
+   "label": "Oprit autosnelweg",
+   "groep": "vervoer",
+   "min": 11.0,
+   "mediaan": 15.9,
+   "max": 19.3,
+   "km_mediaan": 12.2,
+   "binnen": 0,
+   "dichtstbij": {
+    "naam": "Area di Stradella Sud",
+    "aandeel": 100
+   },
+   "punt_max": [
+    45.01062,
+    9.28496
+   ],
+   "punt_min": [
+    45.04188,
+    9.27125
+   ]
+  },
+  {
+   "id": "gemeentehuis",
+   "label": "Gemeentehuis",
+   "groep": "dagelijks leven",
+   "min": 0.1,
+   "mediaan": 2.4,
+   "max": 7.0,
+   "km_mediaan": 1.2,
+   "binnen": 1,
+   "dichtstbij": {
+    "naam": "Municipio di Castana",
+    "aandeel": 86
+   },
+   "punt_max": [
+    45.03151,
+    9.26272
+   ],
+   "punt_min": [
+    45.02604,
+    9.27314
+   ]
+  }
+ ],
+ "voorzieningen": [
+  {
+   "soort": "apotheek",
+   "naam": "Dispensario San Michele Di Dott. Giraldelli Barbara",
+   "adres": "nabij Via Ca' Colombi",
+   "plaats": "Montescano",
+   "lat": 45.0285583861,
+   "lon": 9.2916924948,
+   "bron": "Ministero della Salute, elenco farmacie",
+   "extra": "dispensario: kleine apotheekpost, vaak beperkte openingstijden",
+   "in_gemeente": false,
+   "min_midden": 3,
+   "km_midden": 1.4
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Farmacia Del Carmine Dott.Ssa Novello Elia",
+   "adres": "Via COLOMBARONE, 13",
+   "plaats": "Canneto Pavese",
+   "lat": 45.0507490288,
+   "lon": 9.2679674284,
+   "bron": "Ministero della Salute, elenco farmacie",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 6,
+   "km_midden": 4.1
+  },
+  {
+   "soort": "apotheek",
+   "naam": "Del Castello",
+   "adres": "Via Vallescuropasso, 97",
+   "plaats": "Cigognola",
+   "lat": 45.0536069472,
+   "lon": 9.2571969409,
+   "bron": "Ministero della Salute, elenco farmacie",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 12,
+   "km_midden": 6.6
+  },
+  {
+   "soort": "bar",
+   "naam": "La botta di castana",
+   "adres": "nabij Via Roma",
+   "plaats": "Castana",
+   "lat": 45.0259515,
+   "lon": 9.2741633,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": true,
+   "min_midden": 1,
+   "km_midden": 0.6
+  },
+  {
+   "soort": "bar",
+   "naam": "Bar trattoria pizzeria La pesa",
+   "adres": "nabij Via Colombarone",
+   "plaats": "Canneto Pavese",
+   "lat": 45.0476144,
+   "lon": 9.270717,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 5,
+   "km_midden": 3.7
+  },
+  {
+   "soort": "bar",
+   "naam": "",
+   "adres": "nabij Piazza Vittorio Emanuele II",
+   "plaats": "Santa Maria della Versa",
+   "lat": 44.9865637,
+   "lon": 9.3002545,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 10,
+   "km_midden": 6.0
+  },
+  {
+   "soort": "basisschool",
+   "naam": "Sc. Prim. Canneto Pavese",
+   "adres": "Via Casabassa N.4",
+   "plaats": "Canneto Pavese",
+   "lat": 45.05677234,
+   "lon": 9.2795932875,
+   "bron": "Ministero dell'Istruzione, anagrafe scuole statali 2026/27",
+   "extra": "Scuola Primaria; midden van de straat uit het adres",
+   "in_gemeente": false,
+   "min_midden": 8,
+   "km_midden": 5.1
+  },
+  {
+   "soort": "basisschool",
+   "naam": "Santa Maria Della Versa",
+   "adres": "Piazza Sandro Pertini N.1",
+   "plaats": "Santa Maria Della Versa",
+   "lat": 44.9880917,
+   "lon": 9.2962252,
+   "bron": "Ministero dell'Istruzione, anagrafe scuole statali 2026/27",
+   "extra": "Scuola Primaria; schoolgebouw in OpenStreetMap",
+   "in_gemeente": false,
+   "min_midden": 11,
+   "km_midden": 6.3
+  },
+  {
+   "soort": "basisschool",
+   "naam": "Broni - Paolo Baffi",
+   "adres": "Via De Gasperi 16",
+   "plaats": "Broni",
+   "lat": 45.0594213,
+   "lon": 9.2573405,
+   "bron": "Ministero dell'Istruzione, anagrafe scuole statali 2026/27",
+   "extra": "Scuola Primaria; schoolgebouw in OpenStreetMap",
+   "in_gemeente": false,
+   "min_midden": 12,
+   "km_midden": 7.4
+  },
+  {
+   "soort": "bovenbouw",
+   "naam": "Liceo Scientifico Golgi - Broni",
+   "adres": "V.Le A. Gramsci 12",
+   "plaats": "Broni",
+   "lat": 45.0594213,
+   "lon": 9.2573405,
+   "bron": "Ministero dell'Istruzione, anagrafe scuole statali 2026/27",
+   "extra": "Liceo Classico; schoolgebouw in OpenStreetMap",
+   "in_gemeente": false,
+   "min_midden": 12,
+   "km_midden": 7.4
+  },
+  {
+   "soort": "bovenbouw",
+   "naam": "Iti Faravelli - Stradella",
+   "adres": "Via De Amicis 35",
+   "plaats": "Stradella",
+   "lat": 45.0737089,
+   "lon": 9.2965734,
+   "bron": "Ministero dell'Istruzione, anagrafe scuole statali 2026/27",
+   "extra": "Istituto Tecnico Industriale; schoolgebouw in OpenStreetMap",
+   "in_gemeente": false,
+   "min_midden": 14,
+   "km_midden": 8.7
+  },
+  {
+   "soort": "geldautomaat",
+   "naam": "BancoPosta",
+   "adres": "nabij Via Venticinque Aprile",
+   "plaats": "Santa Maria della Versa",
+   "lat": 44.9871237,
+   "lon": 9.3001974,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 10,
+   "km_midden": 6.0
+  },
+  {
+   "soort": "geldautomaat",
+   "naam": "BPER Banca",
+   "adres": "Via Emilia 173",
+   "plaats": "Broni",
+   "lat": 45.0625462,
+   "lon": 9.2620201,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 10,
+   "km_midden": 6.5
+  },
+  {
+   "soort": "geldautomaat",
+   "naam": "Intesa Sanpaolo",
+   "adres": "nabij Piazza Umberto I",
+   "plaats": "Montù Beccaria",
+   "lat": 45.0383043,
+   "lon": 9.3128266,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 11,
+   "km_midden": 6.9
+  },
+  {
+   "soort": "gemeentehuis",
+   "naam": "Municipio di Castana",
+   "adres": "nabij Via Roma",
+   "plaats": "Castana",
+   "lat": 45.0262,
+   "lon": 9.2738887,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": true,
+   "min_midden": 1,
+   "km_midden": 0.6
+  },
+  {
+   "soort": "gemeentehuis",
+   "naam": "Municipio di Montescano",
+   "adres": "nabij Via Roncole",
+   "plaats": "Montescano",
+   "lat": 45.0318819,
+   "lon": 9.2954949,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 6,
+   "km_midden": 3.9
+  },
+  {
+   "soort": "gemeentehuis",
+   "naam": "Municipio di Canneto Pavese",
+   "adres": "nabij Via Casabassa",
+   "plaats": "Canneto Pavese",
+   "lat": 45.051972,
+   "lon": 9.279354,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 7,
+   "km_midden": 4.6
+  },
+  {
+   "soort": "huisarts",
+   "naam": "Poliambulatori Medici Broni",
+   "adres": "Strada Pavese 3",
+   "plaats": "Broni",
+   "lat": 45.0685974,
+   "lon": 9.2666861,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 11,
+   "km_midden": 7.2
+  },
+  {
+   "soort": "kinderopvang",
+   "naam": "",
+   "adres": "nabij Via Valle",
+   "plaats": "Valle Salimbene",
+   "lat": 45.1695416,
+   "lon": 9.2344455,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 33,
+   "km_midden": 20.8
+  },
+  {
+   "soort": "kinderopvang",
+   "naam": "",
+   "adres": "nabij Via Giovanni Ventitreesimo",
+   "plaats": "Borgonovo Val Tidone",
+   "lat": 45.016345,
+   "lon": 9.4409494,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 33,
+   "km_midden": 23.4
+  },
+  {
+   "soort": "kinderopvang",
+   "naam": "",
+   "adres": "nabij Via Oldrini",
+   "plaats": "Borgonovo Val Tidone",
+   "lat": 45.0162765,
+   "lon": 9.4409961,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 33,
+   "km_midden": 25.5
+  },
+  {
+   "soort": "kleuterschool",
+   "naam": "Scuola Infanzia Castana",
+   "adres": "Via Roma N.42",
+   "plaats": "Castana",
+   "lat": 45.0259456216,
+   "lon": 9.2752745817,
+   "bron": "Ministero dell'Istruzione, anagrafe scuole statali 2026/27",
+   "extra": "Scuola Infanzia; midden van de straat uit het adres",
+   "in_gemeente": true,
+   "min_midden": 1,
+   "km_midden": 0.5
+  },
+  {
+   "soort": "kleuterschool",
+   "naam": "Sc. Infanzia Pietra De' Giorgi",
+   "adres": "Localita' Cascina Esse N.43",
+   "plaats": "Pietra De' Giorgi",
+   "lat": 45.0154464,
+   "lon": 9.2523024,
+   "bron": "Ministero dell'Istruzione, anagrafe scuole statali 2026/27",
+   "extra": "Scuola Infanzia; schoolgebouw in OpenStreetMap",
+   "in_gemeente": false,
+   "min_midden": 7,
+   "km_midden": 4.4
+  },
+  {
+   "soort": "kleuterschool",
+   "naam": "Sc. Inf. S. Maria Della Versa",
+   "adres": "Via Alberto Moravia 2",
+   "plaats": "Santa Maria Della Versa",
+   "lat": 44.9872038,
+   "lon": 9.2979726,
+   "bron": "Ministero dell'Istruzione, anagrafe scuole statali 2026/27",
+   "extra": "Scuola Infanzia; schoolgebouw in OpenStreetMap",
+   "in_gemeente": false,
+   "min_midden": 10,
+   "km_midden": 6.2
+  },
+  {
+   "soort": "middelbare_school",
+   "naam": "Scuola Sec. Canneto Pavese",
+   "adres": "Via Casabassa N.6",
+   "plaats": "Canneto Pavese",
+   "lat": 45.05677234,
+   "lon": 9.2795932875,
+   "bron": "Ministero dell'Istruzione, anagrafe scuole statali 2026/27",
+   "extra": "Scuola Primo Grado; midden van de straat uit het adres",
+   "in_gemeente": false,
+   "min_midden": 8,
+   "km_midden": 5.1
+  },
+  {
+   "soort": "middelbare_school",
+   "naam": "Stradella -Depretis",
+   "adres": "Via Repubblica 48",
+   "plaats": "Stradella",
+   "lat": 45.0592551579,
+   "lon": 9.3023674578,
+   "bron": "Ministero dell'Istruzione, anagrafe scuole statali 2026/27",
+   "extra": "Scuola Primo Grado; midden van de straat uit het adres",
+   "in_gemeente": false,
+   "min_midden": 10,
+   "km_midden": 7.2
+  },
+  {
+   "soort": "middelbare_school",
+   "naam": "Sc. Sec. S.Maria Della Versa",
+   "adres": "Via Alberto Moravia N.7",
+   "plaats": "Santa Maria Della Versa",
+   "lat": 44.9880917,
+   "lon": 9.2962252,
+   "bron": "Ministero dell'Istruzione, anagrafe scuole statali 2026/27",
+   "extra": "Scuola Primo Grado; schoolgebouw in OpenStreetMap",
+   "in_gemeente": false,
+   "min_midden": 11,
+   "km_midden": 6.3
+  },
+  {
+   "soort": "post",
+   "naam": "Poste Italiane - Santa Maria della Versa",
+   "adres": "nabij Via Venticinque Aprile",
+   "plaats": "Santa Maria della Versa",
+   "lat": 44.987114,
+   "lon": 9.3001944,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 10,
+   "km_midden": 6.0
+  },
+  {
+   "soort": "post",
+   "naam": "Poste Italiane",
+   "adres": "Viale Antonio Gramsci 2",
+   "plaats": "Broni",
+   "lat": 45.0606045,
+   "lon": 9.2588032,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 11,
+   "km_midden": 7.2
+  },
+  {
+   "soort": "post",
+   "naam": "Poste Italiane",
+   "adres": "nabij Piazza Giuseppe Garibaldi",
+   "plaats": "Pietra de' Giorgi",
+   "lat": 45.0220696,
+   "lon": 9.2305632,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 15,
+   "km_midden": 7.8
+  },
+  {
+   "soort": "restaurant",
+   "naam": "Osteria Mondo Piccolo",
+   "adres": "nabij Frazione Ca' Gallotti",
+   "plaats": "Santa Maria della Versa",
+   "lat": 45.0102917,
+   "lon": 9.275083,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 3,
+   "km_midden": 1.5
+  },
+  {
+   "soort": "restaurant",
+   "naam": "Ristorante Colombi",
+   "adres": "nabij Via Loglio di Sotto",
+   "plaats": "Montù Beccaria",
+   "lat": 45.0187187,
+   "lon": 9.2989933,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 5,
+   "km_midden": 2.0
+  },
+  {
+   "soort": "restaurant",
+   "naam": "Bazzini 1939",
+   "adres": "Via Roma 11",
+   "plaats": "Canneto Pavese",
+   "lat": 45.0517928,
+   "lon": 9.2811187,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 7,
+   "km_midden": 4.7
+  },
+  {
+   "soort": "snelweg",
+   "naam": "Area di Stradella Sud",
+   "adres": "nabij Autostrada dei Vini",
+   "plaats": "Stradella",
+   "lat": 45.0832442,
+   "lon": 9.3128536,
+   "bron": "OpenStreetMap",
+   "extra": null,
+   "in_gemeente": false,
+   "min_midden": 15,
+   "km_midden": 11.9
+  },
+  {
+   "soort": "spoedeisende_hulp",
+   "naam": "Nuovo Ospedale Di Broni E Stradella",
+   "adres": "Via Achilli 3",
+   "plaats": "Stradella",
+   "lat": 45.076951,
+   "lon": 9.28555,
+   "bron": "Ministero della Salute (strutture di ricovero) en OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 14,
+   "km_midden": 9.3
+  },
+  {
+   "soort": "station",
+   "naam": "Broni",
+   "adres": "nabij Via Contardo Ferrini",
+   "plaats": "Broni",
+   "lat": 45.0663191,
+   "lon": 9.2587981,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 11,
+   "km_midden": 7.1
+  },
+  {
+   "soort": "station",
+   "naam": "Stradella",
+   "adres": "nabij Via Primo Maggio",
+   "plaats": "Stradella",
+   "lat": 45.079491,
+   "lon": 9.3008541,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 13,
+   "km_midden": 9.9
+  },
+  {
+   "soort": "supermarkt",
+   "naam": "Gulliver",
+   "adres": "nabij SP201",
+   "plaats": "Montù Beccaria",
+   "lat": 45.0161401,
+   "lon": 9.2986071,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 6,
+   "km_midden": 2.7
+  },
+  {
+   "soort": "supermarkt",
+   "naam": "EuroSpin",
+   "adres": "nabij Via Circonvallazione",
+   "plaats": "Broni",
+   "lat": 45.06587915,
+   "lon": 9.2622160825,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 11,
+   "km_midden": 6.8
+  },
+  {
+   "soort": "supermarkt",
+   "naam": "Gulliver",
+   "adres": "nabij Via Monsignor Alessandro De Tomasi",
+   "plaats": "Broni",
+   "lat": 45.0583255,
+   "lon": 9.2565176,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 12,
+   "km_midden": 7.6
+  },
+  {
+   "soort": "tandarts",
+   "naam": "Studio dentistico Manuel Bertone",
+   "adres": "nabij Via Emilia",
+   "plaats": "Broni",
+   "lat": 45.0623986,
+   "lon": 9.2621751,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 10,
+   "km_midden": 6.5
+  },
+  {
+   "soort": "tandarts",
+   "naam": "",
+   "adres": "nabij Via IX Giugno",
+   "plaats": "Broni",
+   "lat": 45.0636116,
+   "lon": 9.263105,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 10,
+   "km_midden": 6.5
+  },
+  {
+   "soort": "tandarts",
+   "naam": "Studio Associato Campagnoli e Scrignoli - Dentista Broni",
+   "adres": "Via Montebello 30",
+   "plaats": "Broni",
+   "lat": 45.0637374,
+   "lon": 9.2575748,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 11,
+   "km_midden": 7.0
+  },
+  {
+   "soort": "tankstation",
+   "naam": "Keropetrol",
+   "adres": "nabij Via Pianazza",
+   "plaats": "Montù Beccaria",
+   "lat": 45.0372005,
+   "lon": 9.2995806,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 7,
+   "km_midden": 4.7
+  },
+  {
+   "soort": "tankstation",
+   "naam": "Agip Eni",
+   "adres": "nabij Via Francesco Crispi",
+   "plaats": "Santa Maria della Versa",
+   "lat": 44.9949417,
+   "lon": 9.2977733,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 9,
+   "km_midden": 4.9
+  },
+  {
+   "soort": "tankstation",
+   "naam": "Tamoil",
+   "adres": "nabij Strada provinciale dello Scuropasso",
+   "plaats": "Cigognola",
+   "lat": 45.044036,
+   "lon": 9.258283,
+   "bron": "OpenStreetMap",
+   "extra": "",
+   "in_gemeente": false,
+   "min_midden": 9,
+   "km_midden": 5.3
+  },
+  {
+   "soort": "winkel",
+   "naam": "",
+   "adres": "",
+   "plaats": "Castana",
+   "lat": 45.021945,
+   "lon": 9.2794316,
+   "bron": "OpenStreetMap",
+   "extra": "buurtwinkel",
+   "in_gemeente": true,
+   "min_midden": 0,
+   "km_midden": 0.1
+  },
+  {
+   "soort": "winkel",
+   "naam": "Salumificio Valle",
+   "adres": "nabij Vicolo Sardegna",
+   "plaats": "Santa Maria della Versa",
+   "lat": 44.9942391,
+   "lon": 9.2999643,
+   "bron": "OpenStreetMap",
+   "extra": "slager",
+   "in_gemeente": false,
+   "min_midden": 9,
+   "km_midden": 5.3
+  },
+  {
+   "soort": "winkel",
+   "naam": "",
+   "adres": "nabij Via Guglielmo Marconi",
+   "plaats": "Broni",
+   "lat": 45.0596084,
+   "lon": 9.2526231,
+   "bron": "OpenStreetMap",
+   "extra": "bakker",
+   "in_gemeente": false,
+   "min_midden": 13,
+   "km_midden": 8.3
+  }
+ ],
+ "punten_lijst": [
+  {
+   "lon": 9.26304,
+   "lat": 45.02681,
+   "gebouwen": 24
+  },
+  {
+   "lon": 9.26305,
+   "lat": 45.02718,
+   "gebouwen": 24
+  },
+  {
+   "lon": 9.26272,
+   "lat": 45.03151,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.26276,
+   "lat": 45.03167,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.26375,
+   "lat": 45.02692,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.26355,
+   "lat": 45.02704,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.26508,
+   "lat": 45.02397,
+   "gebouwen": 10
+  },
+  {
+   "lon": 9.26598,
+   "lat": 45.033,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.26687,
+   "lat": 45.02855,
+   "gebouwen": 12
+  },
+  {
+   "lon": 9.26707,
+   "lat": 45.03217,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.2666,
+   "lat": 45.03301,
+   "gebouwen": 20
+  },
+  {
+   "lon": 9.26651,
+   "lat": 45.03405,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.26862,
+   "lat": 45.02187,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.268,
+   "lat": 45.02843,
+   "gebouwen": 10
+  },
+  {
+   "lon": 9.26761,
+   "lat": 45.02891,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.2686,
+   "lat": 45.02989,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.26848,
+   "lat": 45.03203,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.26835,
+   "lat": 45.03688,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.26828,
+   "lat": 45.03731,
+   "gebouwen": 26
+  },
+  {
+   "lon": 9.26984,
+   "lat": 45.01914,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.26958,
+   "lat": 45.02584,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.26945,
+   "lat": 45.02672,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.26918,
+   "lat": 45.02737,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.26914,
+   "lat": 45.02823,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.2693,
+   "lat": 45.03033,
+   "gebouwen": 32
+  },
+  {
+   "lon": 9.26938,
+   "lat": 45.03104,
+   "gebouwen": 18
+  },
+  {
+   "lon": 9.26886,
+   "lat": 45.03162,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.26914,
+   "lat": 45.03396,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.26913,
+   "lat": 45.03685,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.26902,
+   "lat": 45.03715,
+   "gebouwen": 10
+  },
+  {
+   "lon": 9.26973,
+   "lat": 45.04007,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.26997,
+   "lat": 45.01927,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27036,
+   "lat": 45.02661,
+   "gebouwen": 16
+  },
+  {
+   "lon": 9.27087,
+   "lat": 45.02753,
+   "gebouwen": 20
+  },
+  {
+   "lon": 9.27058,
+   "lat": 45.02817,
+   "gebouwen": 24
+  },
+  {
+   "lon": 9.27015,
+   "lat": 45.03047,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.27052,
+   "lat": 45.03122,
+   "gebouwen": 12
+  },
+  {
+   "lon": 9.27055,
+   "lat": 45.03156,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.27024,
+   "lat": 45.03823,
+   "gebouwen": 10
+  },
+  {
+   "lon": 9.27053,
+   "lat": 45.03935,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.2703,
+   "lat": 45.04008,
+   "gebouwen": 16
+  },
+  {
+   "lon": 9.27051,
+   "lat": 45.04134,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27071,
+   "lat": 45.04155,
+   "gebouwen": 12
+  },
+  {
+   "lon": 9.27173,
+   "lat": 45.02673,
+   "gebouwen": 44
+  },
+  {
+   "lon": 9.27153,
+   "lat": 45.02734,
+   "gebouwen": 24
+  },
+  {
+   "lon": 9.27143,
+   "lat": 45.0311,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.27202,
+   "lat": 45.03174,
+   "gebouwen": 18
+  },
+  {
+   "lon": 9.27125,
+   "lat": 45.04188,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27314,
+   "lat": 45.02328,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27298,
+   "lat": 45.02429,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27312,
+   "lat": 45.02477,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.27314,
+   "lat": 45.02604,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.27293,
+   "lat": 45.02654,
+   "gebouwen": 52
+  },
+  {
+   "lon": 9.27325,
+   "lat": 45.03214,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.27274,
+   "lat": 45.03487,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.27338,
+   "lat": 45.0352,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27303,
+   "lat": 45.03951,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27491,
+   "lat": 45.01547,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27407,
+   "lat": 45.01975,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27443,
+   "lat": 45.02015,
+   "gebouwen": 10
+  },
+  {
+   "lon": 9.27477,
+   "lat": 45.02306,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.27454,
+   "lat": 45.02519,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.27452,
+   "lat": 45.02586,
+   "gebouwen": 22
+  },
+  {
+   "lon": 9.27447,
+   "lat": 45.02638,
+   "gebouwen": 30
+  },
+  {
+   "lon": 9.27418,
+   "lat": 45.02741,
+   "gebouwen": 14
+  },
+  {
+   "lon": 9.27493,
+   "lat": 45.0313,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27432,
+   "lat": 45.03483,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27395,
+   "lat": 45.03522,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.27626,
+   "lat": 45.0113,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.2757,
+   "lat": 45.01296,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27618,
+   "lat": 45.01375,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27606,
+   "lat": 45.01504,
+   "gebouwen": 20
+  },
+  {
+   "lon": 9.27587,
+   "lat": 45.01544,
+   "gebouwen": 14
+  },
+  {
+   "lon": 9.27574,
+   "lat": 45.01656,
+   "gebouwen": 10
+  },
+  {
+   "lon": 9.27615,
+   "lat": 45.01968,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27611,
+   "lat": 45.01992,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.27592,
+   "lat": 45.02117,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27551,
+   "lat": 45.025,
+   "gebouwen": 12
+  },
+  {
+   "lon": 9.27563,
+   "lat": 45.02551,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.27596,
+   "lat": 45.02644,
+   "gebouwen": 22
+  },
+  {
+   "lon": 9.27517,
+   "lat": 45.03116,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.27582,
+   "lat": 45.03169,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.27588,
+   "lat": 45.03593,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27593,
+   "lat": 45.03608,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27706,
+   "lat": 45.01148,
+   "gebouwen": 34
+  },
+  {
+   "lon": 9.27708,
+   "lat": 45.01217,
+   "gebouwen": 20
+  },
+  {
+   "lon": 9.27668,
+   "lat": 45.01395,
+   "gebouwen": 22
+  },
+  {
+   "lon": 9.27663,
+   "lat": 45.01488,
+   "gebouwen": 40
+  },
+  {
+   "lon": 9.27694,
+   "lat": 45.01563,
+   "gebouwen": 16
+  },
+  {
+   "lon": 9.27698,
+   "lat": 45.01667,
+   "gebouwen": 12
+  },
+  {
+   "lon": 9.27711,
+   "lat": 45.01771,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.27687,
+   "lat": 45.01844,
+   "gebouwen": 16
+  },
+  {
+   "lon": 9.27735,
+   "lat": 45.01924,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.27727,
+   "lat": 45.02008,
+   "gebouwen": 18
+  },
+  {
+   "lon": 9.27752,
+   "lat": 45.0209,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27738,
+   "lat": 45.02198,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.27731,
+   "lat": 45.02258,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.27712,
+   "lat": 45.02373,
+   "gebouwen": 10
+  },
+  {
+   "lon": 9.27653,
+   "lat": 45.02556,
+   "gebouwen": 10
+  },
+  {
+   "lon": 9.27659,
+   "lat": 45.0264,
+   "gebouwen": 18
+  },
+  {
+   "lon": 9.27716,
+   "lat": 45.03144,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27736,
+   "lat": 45.03169,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.27845,
+   "lat": 45.01076,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.27808,
+   "lat": 45.01127,
+   "gebouwen": 58
+  },
+  {
+   "lon": 9.27794,
+   "lat": 45.01206,
+   "gebouwen": 38
+  },
+  {
+   "lon": 9.27808,
+   "lat": 45.01276,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.27791,
+   "lat": 45.01889,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27791,
+   "lat": 45.01935,
+   "gebouwen": 22
+  },
+  {
+   "lon": 9.27793,
+   "lat": 45.02023,
+   "gebouwen": 34
+  },
+  {
+   "lon": 9.27813,
+   "lat": 45.02104,
+   "gebouwen": 46
+  },
+  {
+   "lon": 9.27821,
+   "lat": 45.02225,
+   "gebouwen": 14
+  },
+  {
+   "lon": 9.27815,
+   "lat": 45.0227,
+   "gebouwen": 10
+  },
+  {
+   "lon": 9.27764,
+   "lat": 45.02352,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.27774,
+   "lat": 45.03144,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27783,
+   "lat": 45.03166,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.28008,
+   "lat": 45.01976,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.27998,
+   "lat": 45.0202,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.27963,
+   "lat": 45.02142,
+   "gebouwen": 20
+  },
+  {
+   "lon": 9.27955,
+   "lat": 45.02191,
+   "gebouwen": 32
+  },
+  {
+   "lon": 9.28044,
+   "lat": 45.02031,
+   "gebouwen": 28
+  },
+  {
+   "lon": 9.28045,
+   "lat": 45.02125,
+   "gebouwen": 34
+  },
+  {
+   "lon": 9.28035,
+   "lat": 45.02184,
+   "gebouwen": 22
+  },
+  {
+   "lon": 9.2808,
+   "lat": 45.02307,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.28195,
+   "lat": 45.02114,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.28242,
+   "lat": 45.02335,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.28225,
+   "lat": 45.02381,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.28232,
+   "lat": 45.02875,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.28257,
+   "lat": 45.02886,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.28282,
+   "lat": 45.01326,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.28342,
+   "lat": 45.0239,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.28496,
+   "lat": 45.01062,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.28503,
+   "lat": 45.01382,
+   "gebouwen": 20
+  },
+  {
+   "lon": 9.28459,
+   "lat": 45.01469,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.2847,
+   "lat": 45.01595,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.28492,
+   "lat": 45.02085,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.28461,
+   "lat": 45.02378,
+   "gebouwen": 10
+  },
+  {
+   "lon": 9.28599,
+   "lat": 45.0133,
+   "gebouwen": 12
+  },
+  {
+   "lon": 9.28547,
+   "lat": 45.01378,
+   "gebouwen": 24
+  },
+  {
+   "lon": 9.28633,
+   "lat": 45.01498,
+   "gebouwen": 12
+  },
+  {
+   "lon": 9.28638,
+   "lat": 45.01555,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.28591,
+   "lat": 45.02045,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.28629,
+   "lat": 45.02087,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.28626,
+   "lat": 45.02336,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.28608,
+   "lat": 45.0239,
+   "gebouwen": 70
+  },
+  {
+   "lon": 9.28602,
+   "lat": 45.02439,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.28652,
+   "lat": 45.01322,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.2877,
+   "lat": 45.01439,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.28672,
+   "lat": 45.01486,
+   "gebouwen": 28
+  },
+  {
+   "lon": 9.28745,
+   "lat": 45.01947,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.28698,
+   "lat": 45.02026,
+   "gebouwen": 26
+  },
+  {
+   "lon": 9.28721,
+   "lat": 45.02115,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.28649,
+   "lat": 45.0233,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.28689,
+   "lat": 45.02413,
+   "gebouwen": 28
+  },
+  {
+   "lon": 9.28697,
+   "lat": 45.02459,
+   "gebouwen": 40
+  },
+  {
+   "lon": 9.28824,
+   "lat": 45.01292,
+   "gebouwen": 10
+  },
+  {
+   "lon": 9.28854,
+   "lat": 45.01387,
+   "gebouwen": 10
+  },
+  {
+   "lon": 9.28864,
+   "lat": 45.01448,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.2881,
+   "lat": 45.02136,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.28848,
+   "lat": 45.02205,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.28988,
+   "lat": 45.01341,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.28922,
+   "lat": 45.01405,
+   "gebouwen": 16
+  },
+  {
+   "lon": 9.28947,
+   "lat": 45.0148,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.28986,
+   "lat": 45.01983,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.29136,
+   "lat": 45.01422,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.29195,
+   "lat": 45.01076,
+   "gebouwen": 12
+  },
+  {
+   "lon": 9.29218,
+   "lat": 45.01101,
+   "gebouwen": 18
+  },
+  {
+   "lon": 9.29175,
+   "lat": 45.0123,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.29355,
+   "lat": 45.0156,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.29428,
+   "lat": 45.0152,
+   "gebouwen": 4
+  },
+  {
+   "lon": 9.29497,
+   "lat": 45.01588,
+   "gebouwen": 10
+  },
+  {
+   "lon": 9.2951,
+   "lat": 45.01678,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.29525,
+   "lat": 45.01735,
+   "gebouwen": 6
+  },
+  {
+   "lon": 9.29556,
+   "lat": 45.01582,
+   "gebouwen": 8
+  },
+  {
+   "lon": 9.29563,
+   "lat": 45.01671,
+   "gebouwen": 12
+  },
+  {
+   "lon": 9.29577,
+   "lat": 45.01728,
+   "gebouwen": 20
+  },
+  {
+   "lon": 9.29686,
+   "lat": 45.01668,
+   "gebouwen": 2
+  },
+  {
+   "lon": 9.2978,
+   "lat": 45.0177,
+   "gebouwen": 14
+  },
+  {
+   "lon": 9.29778,
+   "lat": 45.0183,
+   "gebouwen": 24
+  },
+  {
+   "lon": 9.29827,
+   "lat": 45.01845,
+   "gebouwen": 12
+  }
+ ]
+}
