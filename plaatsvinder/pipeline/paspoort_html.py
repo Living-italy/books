@@ -59,6 +59,44 @@ def maak(istat: str) -> Path:
                      f'<td class="r" data-l="Kortst">{minuten(s["min"])}</td><td class="r sterk" data-l="Gewoon">{minuten(s["mediaan"])}</td>'
                      f'<td class="r" data-l="Langst">{minuten(s["max"])}</td><td class="balkkol">{balk(s)}</td></tr>')
         h.append('</tbody></table></section>')
+    # luchthavens
+    lh = d.get("luchthavens") or []
+    if lh:
+        h.append('<section class="blok b-blauw"><h2>Luchthavens</h2><p class="noot">Rijtijd met de auto vanaf de bewoonde punten, zonder file. '
+                 'Kortst, gewoon en langst zoals hierboven.</p>')
+        for soort, titel in (("lijnvluchten", "Dichtstbijzijnde luchthavens met lijnvluchten"),
+                             ("jaarrond_nl_be", "Dichtstbijzijnde luchthavens met het hele jaar een directe vlucht naar Nederland of België")):
+            rij = [x for x in lh if x["soort"] == soort]
+            h.append(f'<h3>{titel}</h3><table class="rt"><thead><tr><th>Luchthaven</th><th class="r">Kortst</th><th class="r">Gewoon</th>'
+                     f'<th class="r">Langst</th><th class="balkkol">0 tot {SCHAAL} min</th></tr></thead><tbody>')
+            for x in rij:
+                vl = []
+                if x["nl"]:
+                    vl.append("naar " + ", ".join(x["nl"]))
+                if x["be"]:
+                    vl.append(("en " if vl else "naar ") + ", ".join(x["be"]))
+                sub = f'{x["iata"]}, gewoon {str(x["km_mediaan"]).replace(".", ",")} km' + (f'; jaarrond {" ".join(vl)}' if x["jaarrond_nl_be"] and vl else
+                                                                                           "; geen jaarronde vlucht naar Nederland of België" if not x["jaarrond_nl_be"] else "")
+                h.append(f'<tr><th>{e(x["naam"])}<small>{e(sub)}</small></th><td class="r" data-l="Kortst">{minuten(x["min"])}</td>'
+                         f'<td class="r sterk" data-l="Gewoon">{minuten(x["mediaan"])}</td><td class="r" data-l="Langst">{minuten(x["max"])}</td>'
+                         f'<td class="balkkol">{balk(x)}</td></tr>')
+            h.append('</tbody></table>')
+        h.append('</section>')
+    # Agenzia delle Entrate
+    ade = d.get("agenzia_entrate")
+    if ade:
+        h.append('<section class="blok b-oker"><h2>Agenzia delle Entrate</h2><p class="noot">Het belastingkantoor waaronder de gemeente valt. '
+                 'Daar vraagt u onder meer uw codice fiscale aan en registreert u een huurcontract. Bezoek alleen op afspraak.</p><ul class="lijst">')
+        for k, titel in (("fiscaal", "Belastingzaken (servizi fiscali)"), ("kadaster", "Kadaster en hypotheekregister (servizi catastali e ipotecari)")):
+            u = ade.get(k)
+            if not u:
+                continue
+            rt = f'{u["min_midden"]} min, {str(u["km_midden"]).replace(".", ",")} km' if u.get("min_midden") is not None else ""
+            extra = "".join(f'<br>{e(x)}' for x in (u.get("telefono") and "Telefoon " + u["telefono"], u.get("email") and "E-mail " + u["email"], u.get("orari")) if x)
+            h.append(f'<li><span class="n"><span class="noot">{titel}</span><br><b>{e(u["naam"])}</b><br>{e(u["adres"])}, {e(u.get("cap", ""))} {e(u["plaats"])}{extra}</span>'
+                     f'<span class="t">{rt}</span><span class="bron">{e(ade["bron"])}, {e(ade["peildatum"])}'
+                     f'{"; locatie op de kaart geschat" if "geschat" in u.get("locatie", "") else ""}</span></li>')
+        h.append('</ul></section>')
     # lijst
     h.append('<section class="blok b-paars"><h2>Voorzieningen met naam en adres</h2><p class="noot">Alles wat binnen de gemeente ligt '
              '(groen gemarkeerd), en per soort de drie die vanaf de bewoonde punten het vaakst het dichtstbij zijn. '

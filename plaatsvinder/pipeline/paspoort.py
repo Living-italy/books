@@ -292,6 +292,70 @@ def rijtijden(pts: pd.DataFrame, poi: pd.DataFrame, n_kand: int = 6):
     return uit
 
 
+def luchthavens(pts: pd.DataFrame, w) -> list:
+    """Rijtijd vanaf alle bewoonde punten naar de dichtstbijzijnde luchthaven met lijnvluchten (Assaeroporti 2025,
+    minstens 50.000 passagiers) en naar de dichtstbijzijnde met het hele jaar een directe vlucht naar Nederland of België."""
+    from scipy.spatial import cKDTree
+    lh = json.loads((ROOT / "config" / "luchthavens.json").read_text(encoding="utf-8"))
+    naam = {v: k.replace("(^)", "").strip() for k, v in lh["iata_per_naam"].items()}
+    poi = pd.read_csv(WORK / "osm-poi.csv", dtype=str, keep_default_na=False)
+    poi = poi[(poi.cat == "luchthaven") & poi.iata.isin(naam)].copy()
+    poi["lat"], poi["lon"] = poi.lat.astype(float), poi.lon.astype(float)
+    poi = poi.sort_values("km2", key=lambda x: pd.to_numeric(x, errors="coerce"), ascending=False).drop_duplicates("iata").reset_index(drop=True)
+    uit = []
+    with routing.Server() as srv:
+        for soort, d in (("lijnvluchten", poi), ("jaarrond_nl_be", poi[poi.iata.map(lambda i: lh["heel_jaar"].get(i) is True)].reset_index(drop=True))):
+            _, idx = cKDTree(routing._xyz(d.lat.values, d.lon.values)).query(routing._xyz(pts.lat.values, pts.lon.values), k=min(4, len(d)))
+            kand = sorted(set(np.asarray(idx).reshape(-1).tolist()))
+            src = list(zip(pts.lat, pts.lon))
+            coords = ";".join(f"{lo:.6f},{la:.6f}" for la, lo in src + [(d.lat[k], d.lon[k]) for k in kand])
+            j = srv.s.get(f"{srv.url}/table/v1/driving/{coords}", timeout=120, params={
+                "sources": ";".join(map(str, range(len(src)))), "destinations": ";".join(map(str, range(len(src), len(src) + len(kand)))),
+                "annotations": "duration,distance"}).json()
+            dur = np.array([[np.nan if v is None else v for v in r] for r in j["durations"]]) / 60
+            dis = np.array([[np.nan if v is None else v for v in r] for r in j["distances"]]) / 1000
+            # de luchthaven die voor de meeste gebouwen het snelst is, met de rijtijd daarheen vanaf alle punten
+            best = np.nanargmin(dur, axis=1)
+            vaak = int(pd.Series(best).value_counts().idxmax())
+            for volg, kol in enumerate(np.argsort(np.nanmedian(dur, axis=0))[:3]):
+                m, km = dur[:, kol], dis[:, kol]
+                ok = ~np.isnan(m)
+                r = d.iloc[kand[kol]]
+                vb = lh["verbindingen"].get(r.iata, {})
+                uit.append({"soort": soort, "volgorde": volg, "iata": r.iata, "naam": naam[r.iata], "osm_naam": r.naam,
+                            "min": round(float(np.nanmin(m)), 1), "mediaan": round(wgem_mediaan(m[ok], w[ok]), 1), "max": round(float(np.nanmax(m)), 1),
+                            "km_mediaan": round(wgem_mediaan(km[ok], w[ok]), 1), "vaakst_snelst": bool(kol == vaak),
+                            "jaarrond_nl_be": lh["heel_jaar"].get(r.iata) is True, "nl": vb.get("nl", []), "be": vb.get("be", [])})
+    return uit
+
+
+def agentschap(istat: str, straten, com_all, mid) -> dict | None:
+    """Bevoegd kantoor van de Agenzia delle Entrate (config/agenzia_entrate.json), met rijtijd vanaf het midden."""
+    cfg = json.loads((ROOT / "config" / "agenzia_entrate.json").read_text(encoding="utf-8"))
+    a = cfg["comuni"].get(istat)
+    if not a:
+        return None
+    a = dict(a)
+    for k in ("fiscaal", "kadaster"):
+        u = a.get(k)
+        if not u:
+            continue
+        u = a[k] = dict(cfg["uffici"][u])
+        g = com_all[com_all.PRO_COM_T == u["istat"]].geometry
+        st = _straat(u["adres"])
+        hits = [s for s, n in straten if n.lower() == st and len(g) and s.intersects(g.iloc[0])] if len(g) else []
+        p = hits[0].interpolate(0.5, normalized=True) if hits else (g.iloc[0].representative_point() if len(g) else None)
+        u["locatie"] = "straat uit het adres" if hits else "midden van de gemeente (geschat)"
+        if p is not None:
+            with routing.Server() as srv:
+                j = srv.s.get(f"{srv.url}/route/v1/driving/{mid[1]:.6f},{mid[0]:.6f};{p.x:.6f},{p.y:.6f}", params={"overview": "false"}, timeout=60).json()
+            u["min_midden"] = round(j["routes"][0]["duration"] / 60)
+            u["km_midden"] = round(j["routes"][0]["distance"] / 1000, 1)
+    a["bron"] = cfg["bron"]
+    a["peildatum"] = cfg["peildatum"]
+    return a
+
+
 def adres_aanvullen(poi: pd.DataFrame, straten, com_all) -> pd.DataFrame:
     """Ontbrekend adres: dichtstbijzijnde straat met naam. Plaats: de gemeente waarin het punt ligt."""
     boom = STRtree([s for s, _ in straten])
@@ -365,6 +429,9 @@ def paspoort(istat: str) -> dict:
     lijst["min_midden"] = [None if v is None else round(v / 60) for v in j["durations"][0][1:]]
     lijst["km_midden"] = [None if v is None else round(v / 1000, 1) for v in j["distances"][0][1:]]
     lijst = lijst.sort_values(["soort", "min_midden"])
+    lucht = luchthavens(pts, w)
+    ade = agentschap(istat, straten, com_all, mid)
+    print(f"  luchthavens en Agenzia klaar ({time.time() - t0:.0f} s)")
     uit = {
         "istat": istat, "naam": rij.COMUNE, "oppervlakte_km2": round(gpd.GeoSeries([geom], crs=4326).to_crs(3035).area.iloc[0] / 1e6, 2),
         "gebouwen": len(gebouwen), "punten": len(pts), "midden": [round(mid[0], 5), round(mid[1], 5)],
@@ -375,8 +442,12 @@ def paspoort(istat: str) -> dict:
             "scholen": "Ministero dell'Istruzione, anagrafe scuole statali (alleen staatsscholen); kleuterscholen aangevuld uit OpenStreetMap",
             "gemeentegrens": "ISTAT, confini amministrativi 1 gennaio 2026",
             "rijtijden": "OSRM op het OSM-wegennet, auto, zonder file",
+            "luchthavens": "Assaeroporti 2025 (lijnvluchten: minstens 50.000 passagiers); jaarrond naar Nederland of België volgens Bijlage A van de gids",
+            "Agenzia delle Entrate": "agenziaentrate.gov.it, Trova l'ufficio",
         },
         "soorten": soorten,
+        "luchthavens": lucht,
+        "agenzia_entrate": ade,
         "voorzieningen": json.loads(lijst.drop(columns=["osm"]).to_json(orient="records", force_ascii=False)),
         "punten_lijst": pts.round(5).to_dict(orient="records"),
     }
