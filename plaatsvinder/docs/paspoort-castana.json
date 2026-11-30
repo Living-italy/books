@@ -14,7 +14,9 @@
   "spoedeisende hulp": "Ministero della Salute, strutture di ricovero, gecontroleerd met OpenStreetMap",
   "scholen": "Ministero dell'Istruzione, anagrafe scuole statali (alleen staatsscholen); kleuterscholen aangevuld uit OpenStreetMap",
   "gemeentegrens": "ISTAT, confini amministrativi 1 gennaio 2026",
-  "rijtijden": "OSRM op het OSM-wegennet, auto, zonder file"
+  "rijtijden": "OSRM op het OSM-wegennet, auto, zonder file",
+  "luchthavens": "Assaeroporti 2025 (lijnvluchten: minstens 50.000 passagiers); jaarrond naar Nederland of België volgens Bijlage A van de gids",
+  "Agenzia delle Entrate": "agenziaentrate.gov.it, Trova l'ufficio"
  },
  "soorten": [
   {
@@ -436,6 +438,161 @@
    ]
   }
  ],
+ "luchthavens": [
+  {
+   "soort": "lijnvluchten",
+   "volgorde": 0,
+   "iata": "LIN",
+   "naam": "Milano Linate",
+   "osm_naam": "Aeroporto di Milano-Linate",
+   "min": 65.6,
+   "mediaan": 69.2,
+   "max": 72.4,
+   "km_mediaan": 69.4,
+   "vaakst_snelst": true,
+   "jaarrond_nl_be": true,
+   "nl": [
+    "Amsterdam"
+   ],
+   "be": [
+    "Brussel Zaventem"
+   ]
+  },
+  {
+   "soort": "lijnvluchten",
+   "volgorde": 1,
+   "iata": "PMF",
+   "naam": "Parma",
+   "osm_naam": "Aeroporto di Parma \"Giuseppe Verdi\"",
+   "min": 85.6,
+   "mediaan": 90.4,
+   "max": 93.9,
+   "km_mediaan": 110.0,
+   "vaakst_snelst": false,
+   "jaarrond_nl_be": false,
+   "nl": [],
+   "be": []
+  },
+  {
+   "soort": "lijnvluchten",
+   "volgorde": 2,
+   "iata": "GOA",
+   "naam": "Genova",
+   "osm_naam": "Aeroporto Internazionale di Genova - Cristoforo Colombo",
+   "min": 97.5,
+   "mediaan": 102.4,
+   "max": 105.8,
+   "km_mediaan": 135.4,
+   "vaakst_snelst": false,
+   "jaarrond_nl_be": true,
+   "nl": [
+    "Amsterdam"
+   ],
+   "be": [
+    "Brussel Charleroi"
+   ]
+  },
+  {
+   "soort": "jaarrond_nl_be",
+   "volgorde": 0,
+   "iata": "LIN",
+   "naam": "Milano Linate",
+   "osm_naam": "Aeroporto di Milano-Linate",
+   "min": 65.6,
+   "mediaan": 69.2,
+   "max": 72.4,
+   "km_mediaan": 69.4,
+   "vaakst_snelst": true,
+   "jaarrond_nl_be": true,
+   "nl": [
+    "Amsterdam"
+   ],
+   "be": [
+    "Brussel Zaventem"
+   ]
+  },
+  {
+   "soort": "jaarrond_nl_be",
+   "volgorde": 1,
+   "iata": "GOA",
+   "naam": "Genova",
+   "osm_naam": "Aeroporto Internazionale di Genova - Cristoforo Colombo",
+   "min": 97.5,
+   "mediaan": 102.4,
+   "max": 105.8,
+   "km_mediaan": 135.4,
+   "vaakst_snelst": false,
+   "jaarrond_nl_be": true,
+   "nl": [
+    "Amsterdam"
+   ],
+   "be": [
+    "Brussel Charleroi"
+   ]
+  },
+  {
+   "soort": "jaarrond_nl_be",
+   "volgorde": 2,
+   "iata": "MXP",
+   "naam": "Milano Malpensa",
+   "osm_naam": "Aeroporto internazionale Milano Malpensa \"Silvio Berlusconi\"",
+   "min": 103.3,
+   "mediaan": 108.2,
+   "max": 111.3,
+   "km_mediaan": 114.7,
+   "vaakst_snelst": false,
+   "jaarrond_nl_be": true,
+   "nl": [
+    "Amsterdam"
+   ],
+   "be": [
+    "Brussel Zaventem"
+   ]
+  }
+ ],
+ "agenzia_entrate": {
+  "fiscaal": {
+   "naam": "Ufficio Territoriale di Stradella (Direzione Provinciale di Pavia)",
+   "adres": "Piazza Vittorio Veneto 20",
+   "cap": "27049",
+   "plaats": "Stradella",
+   "istat": "018153",
+   "telefono": "0382 1800111",
+   "email": "dp.pavia.utstradella@agenziaentrate.it",
+   "orari": "Dinsdag tot en met donderdag 8.30 tot 12.30 uur, op afspraak; gesloten op 9 december",
+   "locatie": "straat uit het adres",
+   "min_midden": 14,
+   "km_midden": 9.8
+  },
+  "successies": {
+   "naam": "Ufficio Territoriale di Pavia, Atti pubblici, successioni e rimborsi IVA",
+   "adres": "Corso Giuseppe Mazzini 18",
+   "cap": "27100",
+   "plaats": "Pavia",
+   "istat": "018110",
+   "telefono": "0382 1800111",
+   "email": "dp.pavia.utapsri@agenziaentrate.it",
+   "orari": "Op afspraak",
+   "locatie": "straat uit het adres",
+   "min_midden": 39,
+   "km_midden": 25.6
+  },
+  "kadaster": {
+   "naam": "Ufficio Provinciale di Pavia, Territorio",
+   "adres": "Via Defendente Sacchi 6",
+   "cap": "27100",
+   "plaats": "Pavia",
+   "istat": "018110",
+   "telefono": "0382 1800111",
+   "email": "",
+   "orari": "Op afspraak",
+   "locatie": "straat uit het adres",
+   "min_midden": 39,
+   "km_midden": 25.7
+  },
+  "bron": "Agenzia delle Entrate, Trova l'ufficio (agenziaentrate.gov.it)",
+  "peildatum": "november 2026"
+ },
  "voorzieningen": [
   {
    "soort": "apotheek",

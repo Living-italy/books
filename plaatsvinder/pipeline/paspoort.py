@@ -336,7 +336,7 @@ def agentschap(istat: str, straten, com_all, mid) -> dict | None:
     if not a:
         return None
     a = dict(a)
-    for k in ("fiscaal", "kadaster"):
+    for k in ("fiscaal", "successies", "kadaster"):
         u = a.get(k)
         if not u:
             continue

@@ -23,9 +23,9 @@ def minuten(v) -> str:
     return "minder dan 1 min" if v < 1 else f"{round(v)} min"
 
 
-def balk(s) -> str:
-    a, m, b = (min(s[k], SCHAAL) / SCHAAL * 100 for k in ("min", "mediaan", "max"))
-    meer = " pv-balk-meer" if s["max"] > SCHAAL else ""
+def balk(s, schaal: int = SCHAAL) -> str:
+    a, m, b = (min(s[k], schaal) / schaal * 100 for k in ("min", "mediaan", "max"))
+    meer = " pv-balk-meer" if s["max"] > schaal else ""
     return (f'<span class="rb{meer}" aria-hidden="true"><i class="rb-band" style="left:{a:.1f}%;width:{max(b - a, 0.8):.1f}%"></i>'
             f'<i class="rb-med" style="left:{m:.1f}%"></i></span>')
 
@@ -63,12 +63,12 @@ def maak(istat: str) -> Path:
     lh = d.get("luchthavens") or []
     if lh:
         h.append('<section class="blok b-blauw"><h2>Luchthavens</h2><p class="noot">Rijtijd met de auto vanaf de bewoonde punten, zonder file. '
-                 'Kortst, gewoon en langst zoals hierboven.</p>')
+                 'Kortst, gewoon en langst zoals hierboven; de balk loopt hier van 0 tot 150 minuten.</p>')
         for soort, titel in (("lijnvluchten", "Dichtstbijzijnde luchthavens met lijnvluchten"),
                              ("jaarrond_nl_be", "Dichtstbijzijnde luchthavens met het hele jaar een directe vlucht naar Nederland of België")):
             rij = [x for x in lh if x["soort"] == soort]
             h.append(f'<h3>{titel}</h3><table class="rt"><thead><tr><th>Luchthaven</th><th class="r">Kortst</th><th class="r">Gewoon</th>'
-                     f'<th class="r">Langst</th><th class="balkkol">0 tot {SCHAAL} min</th></tr></thead><tbody>')
+                     f'<th class="r">Langst</th><th class="balkkol">0 tot 150 min</th></tr></thead><tbody>')
             for x in rij:
                 vl = []
                 if x["nl"]:
@@ -79,7 +79,7 @@ def maak(istat: str) -> Path:
                                                                                            "; geen jaarronde vlucht naar Nederland of België" if not x["jaarrond_nl_be"] else "")
                 h.append(f'<tr><th>{e(x["naam"])}<small>{e(sub)}</small></th><td class="r" data-l="Kortst">{minuten(x["min"])}</td>'
                          f'<td class="r sterk" data-l="Gewoon">{minuten(x["mediaan"])}</td><td class="r" data-l="Langst">{minuten(x["max"])}</td>'
-                         f'<td class="balkkol">{balk(x)}</td></tr>')
+                         f'<td class="balkkol">{balk(x, 150)}</td></tr>')
             h.append('</tbody></table>')
         h.append('</section>')
     # Agenzia delle Entrate
@@ -87,7 +87,8 @@ def maak(istat: str) -> Path:
     if ade:
         h.append('<section class="blok b-oker"><h2>Agenzia delle Entrate</h2><p class="noot">Het belastingkantoor waaronder de gemeente valt. '
                  'Daar vraagt u onder meer uw codice fiscale aan en registreert u een huurcontract. Bezoek alleen op afspraak.</p><ul class="lijst">')
-        for k, titel in (("fiscaal", "Belastingzaken (servizi fiscali)"), ("kadaster", "Kadaster en hypotheekregister (servizi catastali e ipotecari)")):
+        for k, titel in (("fiscaal", "Belastingzaken (servizi fiscali): codice fiscale, huurcontracten, aangifte"),
+                         ("successies", "Notariële akten, nalatenschappen en btw-teruggaven"), ("kadaster", "Kadaster en hypotheekregister (servizi catastali e ipotecari)")):
             u = ade.get(k)
             if not u:
                 continue
@@ -139,9 +140,9 @@ table.rt{width:100%;border-collapse:collapse;font-size:.93rem}.rt th,.rt td{text
 .rt thead th{border-top:0;font-size:.8rem;color:var(--zacht);font-weight:600}.rt th small{display:block;font-weight:400;color:var(--zacht);font-size:.8rem}
 .rt .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.rt .sterk{font-weight:700;color:var(--k)}.balkkol{width:28%}
 .rb{position:relative;display:block;height:12px;background:var(--vlak);border-radius:6px}.rb-band{position:absolute;top:0;bottom:0;background:var(--k);opacity:.45;border-radius:6px}
-.rb-med{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:var(--k);border-radius:2px}.pv-balk-meer::after{content:"\\203A";position:absolute;right:-10px;top:-6px;color:var(--k);font-weight:700}
+.rb-med{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:var(--k);border-radius:2px}.pv-balk-meer::after{content:"\\203A";position:absolute;right:2px;top:-6px;color:var(--k);font-weight:700}
 ul.lijst{list-style:none;margin:0;padding:0}.lijst li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 10px;background:var(--vlak);border-radius:8px;margin:6px 0;border-left:4px solid var(--lijn)}
-.lijst li.in{border-left-color:var(--groen)}.lijst .t{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--paars);font-weight:600}.lijst .bron{grid-column:1/-1;font-size:.75rem;color:var(--zacht)}
+.lijst .n{min-width:0;overflow-wrap:anywhere}.lijst li.in{border-left-color:var(--groen)}.lijst .t{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--paars);font-weight:600}.lijst .bron{grid-column:1/-1;font-size:.75rem;color:var(--zacht)}
 @media (max-width:600px){.rt thead{display:none}.rt tr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px;padding:8px 0;border-top:1px solid var(--lijn)}
 .rt th,.rt td{border:0;padding:0}.rt tr>th,.rt td.balkkol,.rt td[colspan]{grid-column:1/-1}.rt .r{text-align:left}.rt td.r::before{content:attr(data-l) " ";display:block;font-size:.75rem;color:var(--zacht);font-weight:400}.balkkol{width:auto;padding-top:6px!important}}
 """
