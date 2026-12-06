@@ -355,3 +355,5 @@ a.pv-chip:hover, a.pv-chip:focus-visible { border-color: var(--pv-accent); }
 .pv-blok.pv-label-maffia h3 { color: var(--pv-rood); }
 .pv-blok.pv-weinig { border-left-color: var(--pv-oker); background: var(--pv-oker-z); }
 .pv-blok.pv-weinig h3 { color: var(--pv-oker); }
+.pv-blok.pv-paspoort { border-left-color: var(--pv-groen); background: var(--pv-groen-z); }
+.pv-blok.pv-paspoort h3 { color: var(--pv-groen); }

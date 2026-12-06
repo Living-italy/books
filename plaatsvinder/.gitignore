@@ -9,3 +9,4 @@ data/*
 web/data/score.cache.php*
 web/lib/statistiek-wachtwoord.php
 web/data/statistiek/
+web/data/aanvragen/

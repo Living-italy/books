@@ -9,7 +9,7 @@ Italië-Verkenner: installatie op de webserver
    dan wordt daar score.cache.php aangemaakt voor snelheid).
 4. Apache: de .htaccess-bestanden in data/, data/detail/ en config/ schermen de
    tabellen af. Op nginx zelf blokkeren:
-     location ~ /(data/(score|meta)\.json|data/detail/|data/statistiek/|config/) { deny all; }
+     location ~ /(data/(score|meta)\.json|data/detail/|data/statistiek/|data/aanvragen/|config/) { deny all; }
 5. Open index.php in de browser.
 
 Gegevens verversen: vervang data/score.json, data/meta.json, data/comuni-lite.json,
@@ -34,3 +34,21 @@ Opslag: data/statistiek/JJJJ-MM.jsonl (per maand; na 24 maanden automatisch gewi
 3. Open statistiek.php in de browser en log in. Daar staan de overzichten per maand en een
    CSV-download met de keuzes per bezoek (opent in Excel).
 Let op: bij een nieuwe versie de map data/statistiek/ niet weggooien, anders is de statistiek weg.
+
+Gemeentepaspoorten op aanvraag
+------------------------------
+Op elke gemeentepagina staat het blok "Paspoort van deze gemeente". Bestaat het paspoort
+(data/paspoort/<istat>.html), dan ziet de bezoeker "Bekijk het paspoort". Anders kan hij het
+aanvragen; de aanvraag komt anoniem in data/aanvragen/paspoort.jsonl (afgeschermd).
+
+Werkwijze:
+1. Open statistiek.php. Onderaan staat "Paspoort-aanvragen" met de open aanvragen.
+   Klik op "Download open aanvragen" (bestand paspoort-aanvragen.txt).
+2. Geef dat bestand aan Claude, of draai zelf in de map van de pipeline:
+     python pipeline/paspoort_aanvragen.py paspoort-aanvragen.txt
+   (nodig: Docker, de OSM-kaart van Italië en de voorbereide routegegevens; ongeveer
+   2 tot 3 minuten per gemeente). Het script meldt welke gemeenten nog geen kantoor van
+   de Agenzia delle Entrate hebben in config/agenzia_entrate.json.
+3. Zet de nieuwe bestanden uit web/data/paspoort/ op de server in data/paspoort/.
+   De aanvraag staat daarna vanzelf op "klaar" en de bezoeker ziet het paspoort.
+Let op: bij een nieuwe versie de mappen data/paspoort/ en data/aanvragen/ niet weggooien.

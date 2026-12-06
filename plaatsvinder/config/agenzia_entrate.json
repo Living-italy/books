@@ -3,14 +3,47 @@
   "bron": "Agenzia delle Entrate, Trova l'ufficio (agenziaentrate.gov.it)",
   "peildatum": "november 2026",
   "uffici": {
-    "TN9": {"naam": "Ufficio Territoriale di Stradella (Direzione Provinciale di Pavia)", "adres": "Piazza Vittorio Veneto 20", "cap": "27049", "plaats": "Stradella", "istat": "018153",
-            "telefono": "0382 1800111", "email": "dp.pavia.utstradella@agenziaentrate.it", "orari": "Dinsdag tot en met donderdag 8.30 tot 12.30 uur, op afspraak; gesloten op 9 december"},
-    "TP8": {"naam": "Ufficio Territoriale di Pavia, Atti pubblici, successioni e rimborsi IVA", "adres": "Corso Giuseppe Mazzini 18", "cap": "27100", "plaats": "Pavia", "istat": "018110",
-            "telefono": "0382 1800111", "email": "dp.pavia.utapsri@agenziaentrate.it", "orari": "Op afspraak"},
-    "KH3": {"naam": "Ufficio Provinciale di Pavia, Territorio", "adres": "Via Defendente Sacchi 6", "cap": "27100", "plaats": "Pavia", "istat": "018110",
-            "telefono": "0382 1800111", "email": "", "orari": "Op afspraak"}
+    "TN9": {
+      "naam": "Ufficio Territoriale di Stradella (Direzione Provinciale di Pavia)",
+      "adres": "Piazza Vittorio Veneto 20",
+      "cap": "27049",
+      "plaats": "Stradella",
+      "istat": "018153",
+      "telefono": "0382 1800111",
+      "email": "dp.pavia.utstradella@agenziaentrate.it",
+      "orari": "Dinsdag tot en met donderdag 8.30 tot 12.30 uur, op afspraak; gesloten op 9 december"
+    },
+    "TP8": {
+      "naam": "Ufficio Territoriale di Pavia, Atti pubblici, successioni e rimborsi IVA",
+      "adres": "Corso Giuseppe Mazzini 18",
+      "cap": "27100",
+      "plaats": "Pavia",
+      "istat": "018110",
+      "telefono": "0382 1800111",
+      "email": "dp.pavia.utapsri@agenziaentrate.it",
+      "orari": "Op afspraak"
+    },
+    "KH3": {
+      "naam": "Ufficio Provinciale di Pavia, Territorio",
+      "adres": "Via Defendente Sacchi 6",
+      "cap": "27100",
+      "plaats": "Pavia",
+      "istat": "018110",
+      "telefono": "0382 1800111",
+      "email": "dp.pavia.uptpavia@agenziaentrate.it",
+      "orari": "Maandag tot en met vrijdag 8.30 tot 13.00 uur; op maandag, woensdag en vrijdag alleen op afspraak per telefoon of videogesprek"
+    }
   },
   "comuni": {
-    "018036": {"fiscaal": "TN9", "successies": "TP8", "kadaster": "KH3"}
+    "018036": {
+      "fiscaal": "TN9",
+      "successies": "TP8",
+      "kadaster": "KH3"
+    },
+    "018096": {
+      "fiscaal": "TN9",
+      "successies": "TP8",
+      "kadaster": "KH3"
+    }
   }
 }

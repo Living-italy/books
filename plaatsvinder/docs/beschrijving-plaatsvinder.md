@@ -308,3 +308,9 @@ Wat wordt vastgelegd (data/statistiek/JJJJ-MM.jsonl, datum en uur in UTC):
 - gemeente: welke gemeentepagina is geopend.
 
 Het overzicht staat op statistiek.php (met wachtwoord): bezoeken, hoe ver bezoekers komen per stap, per dag, profiel, zoekgebied met regio's en provincies, ligging, grootte, per eigenschap de verdeling noodzakelijk/meewegen/onbelangrijk met het meest gekozen niveau, het gemiddelde gewicht en hoe vaak de startkeuze is aangepast, het aantal overgebleven gemeenten, de gemeenten die het vaakst in de top 10 staan of worden bekeken, het gebruik van de knoppen, apparaat en herkomst. Per maand te kiezen, en als CSV te downloaden. Bestanden ouder dan 24 maanden worden automatisch gewist.
+
+## Gemeentepaspoort op aanvraag
+
+Een paspoort is een uitgebreide pagina per gemeente: rijtijden vanaf elk bewoond punt (gebouwen uit OpenStreetMap, samengevoegd per 100 x 100 m) naar ruim twintig soorten voorzieningen, met kortste, gewone (mediaan) en langste rijtijd; voorzieningen met naam en adres (apotheken uit de lijst van het ministerie van Volksgezondheid, staatsscholen uit de lijst van het ministerie van Onderwijs, de rest uit OpenStreetMap); de dichtstbijzijnde luchthavens met lijnvluchten en met een jaarronde vlucht naar Nederland of België; en de bevoegde kantoren van de Agenzia delle Entrate (config/agenzia_entrate.json, uit "Trova l'ufficio").
+
+Paspoorten worden niet vooraf voor alle gemeenten gemaakt maar op aanvraag. De bezoeker vraagt het aan op de gemeentepagina (paspoort.php, anoniem). De beheerder ziet de aanvragen op statistiek.php, downloadt de open aanvragen en draait pipeline/paspoort_aanvragen.py. Dat rekent per gemeente (pipeline/paspoort.py), maakt de pagina (pipeline/paspoort_html.py) en zet die in web/data/paspoort/. Na het uploaden toont de gemeentepagina "Bekijk het paspoort".

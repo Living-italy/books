@@ -464,5 +464,15 @@
     "slot": "Ontbreekt een onderdeel, dan telt het gewicht mee bij de andere onderdelen. De tests tellen niet mee in uw score, tenzij u bij de eigenschappen \"Levendig in de winter\" of \"Oud worden zonder auto\" laat meewegen of noodzakelijk maakt.",
     "onderdelen": "Onderdelen en hun gewicht:"
   },
-  "statistiek_noot": "We houden anoniem bij hoe de Italië-Verkenner wordt ingevuld, om hem te verbeteren: zonder cookies, zonder IP-adres en zonder iets dat u herkenbaar maakt. Staat \"niet volgen\" aan in uw browser, dan tellen we niets."
+  "statistiek_noot": "We houden anoniem bij hoe de Italië-Verkenner wordt ingevuld, om hem te verbeteren: zonder cookies, zonder IP-adres en zonder iets dat u herkenbaar maakt. Staat \"niet volgen\" aan in uw browser, dan tellen we niets.",
+  "paspoort": {
+    "titel": "Paspoort van deze gemeente",
+    "uitleg": "Een uitgebreid overzicht: rijtijden naar ruim twintig soorten voorzieningen vanaf elk bewoond punt in de gemeente (kortst, gewoon en langst), apotheken, scholen, winkels en artsen met naam en adres, de dichtstbijzijnde luchthavens en het belastingkantoor waaronder de gemeente valt.",
+    "bekijk": "Bekijk het paspoort",
+    "vraag": "Vraag het paspoort aan",
+    "bezig": "Even geduld...",
+    "aangevraagd": "Aangevraagd. Het paspoort wordt met de hand gemaakt en staat hier meestal binnen een week. Kom later terug op deze pagina.",
+    "al_aangevraagd": "Dit paspoort is al aangevraagd en wordt gemaakt. Kom later terug op deze pagina.",
+    "fout": "Aanvragen lukte niet. Probeer het later opnieuw."
+  }
 }

@@ -755,6 +755,25 @@
         return el("li", {}, [v.url ? el("a", { href: v.url, target: "_blank", rel: "noopener", text: v.label }) : v.label, p]);
       }))]);
   }
+  function paspoortBlok(istat) {                          // paspoort bekijken, of aanvragen als het er nog niet is
+    var P = T.paspoort, blok = el("section", { class: "pv-blok pv-paspoort" }, [el("h3", { text: P.titel }), el("p", { class: "pv-noot", text: P.uitleg })]);
+    var rij = el("div", { class: "pv-knoprij" }), melding = el("p", { class: "pv-noot", "aria-live": "polite" });
+    blok.appendChild(rij); blok.appendChild(melding);
+    var sleutel = "iv.paspoort." + istat, gedaan = false;
+    try { gedaan = !!localStorage.getItem(sleutel); } catch (e) { /* geen opslag */ }
+    haal("paspoort.php?istat=" + istat).then(function (r) {
+      if (r.klaar) { rij.appendChild(el("a", { class: "pv-knop pv-knop-hoofd", href: r.url, target: "_blank", rel: "noopener", text: P.bekijk })); return; }
+      if (gedaan || r.aangevraagd) { melding.textContent = gedaan ? P.aangevraagd : P.al_aangevraagd; if (gedaan) return; }
+      var knop = el("button", { type: "button", class: "pv-knop", text: P.vraag, onclick: function () {
+        knop.disabled = true; knop.textContent = P.bezig;
+        haal("paspoort.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ istat: istat }) })
+          .then(function () { try { localStorage.setItem(sleutel, "1"); } catch (e) { /* geen opslag */ } knop.remove(); melding.textContent = P.aangevraagd; })
+          .catch(function () { knop.disabled = false; knop.textContent = P.vraag; melding.textContent = P.fout; });
+      } });
+      if (!r.aangevraagd) rij.appendChild(knop);
+    }).catch(function () { blok.remove(); });
+    return blok;
+  }
   function gemeentePagina(istat) {
     var G = T.gemeente, U = T.uitslag;
     stat("gemeente", { i: istat });
@@ -774,6 +793,7 @@
             g.trend ? el("p", {}, [el("span", { class: "pv-badge-trend", text: C.trends.label }), " " + C.trends.uitleg]) : null]),
           el("div", { class: "pv-score", title: G.totaal }, [el("strong", { text: !s || s.score == null ? LEEG : String(s.score) }), el("span", { text: "/100" })])]));
         if (s && !s.voldoet) sectie.appendChild(el("p", { class: "pv-let-op", text: G.voldoet_niet }));
+        sectie.appendChild(paspoortBlok(istat));
         if (g.hoogte_m != null) sectie.appendChild(el("p", { class: "pv-noot", text: fmt(G.hoogte_uitleg, { n: getal(g.hoogte_m, 0) }) }));
         if (w.sciolto_mafia_jaar) {
           var sm = C.sciolti_mafia, smg = sm.gemeenten.filter(function (x) { return x.istat === g.istat; })[0] || {};

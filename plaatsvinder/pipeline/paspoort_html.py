@@ -34,8 +34,9 @@ def maak(istat: str) -> Path:
     d = json.loads((ROOT / "data" / "paspoort" / f"{istat}.json").read_text(encoding="utf-8"))
     vz = d["voorzieningen"]
     h = []
+    h.append(f'<p class="terug"><a href="../../#/gemeente/{e(istat)}">Terug naar de Italië-Verkenner</a></p>')
     h.append(f'<header class="kop"><h1><span class="t1">Paspoort</span> <span class="t2">{e(d["naam"])}</span></h1>'
-             f'<p class="sub">Voorbeeld, stap 1: rijtijden en voorzieningen</p></header>')
+             f'<p class="sub">Rijtijden, voorzieningen, luchthavens en belastingkantoor</p></header>')
     h.append(f'<section class="blok b-groen"><h2>Hoe is dit berekend?</h2>'
              f'<p>{e(d["naam"])} beslaat {str(d["oppervlakte_km2"]).replace(".", ",")} km². In OpenStreetMap staan binnen de gemeentegrens '
              f'{d["gebouwen"]} gebouwen waar mensen kunnen wonen (schuren, stallen, garages en bedrijfshallen niet meegeteld). '
@@ -127,7 +128,7 @@ def maak(istat: str) -> Path:
 --groen-z:#e6f4ec;--blauw-z:#e7f0fa;--oker-z:#fbf2e1;--paars-z:#f1eaf7;--teal-z:#e2f3f4;--roze-z:#f9e8f0;--bruin-z:#f4ece3;--grijs-z:#f1f1ef}
 @media (prefers-color-scheme:dark){:root{--bg:#16181b;--vlak:#1f2226;--tekst:#ecebe8;--zacht:#a3a9b1;--lijn:#33373d;--groen:#5cc08a;--rood:#ef7a6c;--blauw:#74a8e6;--oker:#e2b25a;--paars:#b590d6;--teal:#5fc4cc;--roze:#e48bb3;--bruin:#cf9d6c;--grijs:#9ca3af;
 --groen-z:#1a2e23;--blauw-z:#1b2736;--oker-z:#33291a;--paars-z:#2a2133;--teal-z:#172e30;--roze-z:#33202a;--bruin-z:#2f251c;--grijs-z:#24272b}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tekst);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}.terug{margin:0 0 8px;font-size:.9rem}.terug a{color:var(--blauw)}body{margin:0;background:var(--bg);color:var(--tekst);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:860px;margin:0 auto;padding:16px 16px 60px}
 .kop{position:relative;padding:8px 0 18px;margin-bottom:16px}.kop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:3px;background:linear-gradient(90deg,#1f8f4e 0 33.3%,#f4f1ea 33.3% 66.6%,#ce2b37 66.6%)}
 h1{font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.1;margin:0;font-weight:800}.t1{color:var(--groen)}.t2{color:var(--rood)}.sub{margin:4px 0 0;color:var(--zacht)}

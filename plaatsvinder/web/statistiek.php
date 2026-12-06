@@ -119,6 +119,27 @@ foreach ($ev as $r) {
 $nBezoek = count($sessies);
 $nUitslag = count($laatste);
 
+// ---------------------------------------------------------------- paspoort-aanvragen
+$aanvr = [];
+foreach (@file(__DIR__ . '/data/aanvragen/paspoort.jsonl', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $regel) {
+    $r = json_decode($regel, true);
+    if (!isset($r['istat'])) {
+        continue;
+    }
+    $x = &$aanvr[$r['istat']];
+    $x['n'] = ($x['n'] ?? 0) + 1;
+    $x['eerst'] ??= substr($r['t'], 0, 10);
+    $x['laatst'] = substr($r['t'], 0, 10);
+    unset($x);
+}
+$open = array_keys(array_filter($aanvr, fn($v, $i) => !is_file(__DIR__ . "/data/paspoort/$i.html"), ARRAY_FILTER_USE_BOTH));
+if (isset($_GET['aanvragen'])) {        // open aanvragen als tekstbestand: één ISTAT-code per regel, voor pipeline/paspoort_aanvragen.py
+    header('Content-Type: text/plain; charset=utf-8');
+    header('Content-Disposition: attachment; filename="paspoort-aanvragen.txt"');
+    echo $open ? implode("\n", $open) . "\n" : '';
+    exit;
+}
+
 // ---------------------------------------------------------------- CSV
 if (isset($_GET['csv'])) {
     header('Content-Type: text/csv; charset=utf-8');
@@ -274,5 +295,19 @@ $actieLabel = ['meer' => 'Volgende 10 bekeken', 'pdf' => 'Pdf gedownload', 'kaar
 $h .= '<section class="st-blok"><h2>Wat doen bezoekers bij de uitslag?</h2>' . balken(array_map('count', $acties), $nBezoek, fn($k) => $actieLabel[$k] ?? $k) . '</section>';
 $h .= '<section class="st-blok"><h2>Apparaat</h2>' . balken(array_map('count', $apparaat), $nBezoek, fn($k) => ucfirst($k)) . '</section>';
 $h .= '<section class="st-blok"><h2>Herkomst</h2>' . balken(array_map('count', $herkomst), $nBezoek, fn($k) => $k, 20) . '</section>';
+
+// paspoort-aanvragen
+uasort($aanvr, fn($a, $b) => $b['n'] <=> $a['n']);
+$h .= '<section class="st-blok"><h2>Paspoort-aanvragen</h2><p class="pv-noot">' . count($open) . ' open, '
+    . (count($aanvr) - count($open)) . ' klaar. Download de open aanvragen en geef het bestand aan Claude of draai '
+    . '<code>python pipeline/paspoort_aanvragen.py paspoort-aanvragen.txt</code>; zet daarna de map data/paspoort/ op de server.</p>'
+    . ($open ? '<p><a class="pv-knop pv-knop-klein" href="?aanvragen=1">Download open aanvragen</a></p>' : '')
+    . '<div class="pv-tabelrol"><table class="st-tabel"><thead><tr><th>Gemeente</th><th class="r">Aanvragen</th><th>Eerste</th><th>Laatste</th><th>Status</th></tr></thead><tbody>';
+foreach ($aanvr as $i => $v) {
+    $klaar = is_file(__DIR__ . "/data/paspoort/$i.html");
+    $h .= '<tr><td>' . $e($namen[$i] ?? $i) . " <span class=\"pv-noot\">$i</span></td><td class=\"r\">{$v['n']}</td><td>{$v['eerst']}</td><td>{$v['laatst']}</td><td>"
+        . ($klaar ? "<a href=\"data/paspoort/$i.html\" target=\"_blank\">klaar</a>" : 'open') . '</td></tr>';
+}
+$h .= ($aanvr ? '' : '<tr><td colspan="5" class="pv-noot">Nog geen aanvragen.</td></tr>') . '</tbody></table></div></section>';
 
 pagina('Statistiek Italië-Verkenner', $h);
