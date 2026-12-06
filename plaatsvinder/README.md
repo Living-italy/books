@@ -54,6 +54,28 @@ OMI vraagt een (gratis) account, dus de pipeline downloadt die niet. Download in
 
 De pipeline neemt het nieuwste semester (nu 2026/1) en berekent per comune de mediaan van de woonzones: abitazioni civili, economiche, signorili en ville e villini, staat "normale", het midden van min en max per zone. Landelijke zones (fascia R) tellen alleen mee als een comune geen andere zones heeft. OMI gebruikt deels verouderde ISTAT-codes, daarom koppelt de pipeline op de kadastercode (`Comune_amm`). Comuni zonder notering krijgen het provinciecijfer (gemarkeerd): bij koop 92, bij huur 590 (OMI noteert in veel dorpen geen huur).
 
+## Gemeentepaspoorten maken (op aanvraag)
+
+Bezoekers vragen een paspoort aan op de gemeentepagina; de open aanvragen staan op `web/statistiek.php` ("Download open aanvragen" geeft `paspoort-aanvragen.txt`).
+
+In een nieuwe omgeving (bijvoorbeeld een nieuwe Claude-sessie) eenmalig:
+
+```bash
+python -m venv .venv && .venv/bin/pip install -r pipeline/requirements.txt
+(docker info >/dev/null 2>&1 || (nohup dockerd >/dev/null 2>&1 &))
+.venv/bin/python pipeline/run.py
+```
+
+Dat downloadt alle bronnen (OSM Italië, ISTAT-grenzen, apotheken, scholen, ziekenhuizen) en bouwt het OSRM-wegennet, ongeveer een uur. Daarna per batch aanvragen:
+
+```bash
+.venv/bin/python pipeline/paspoort_aanvragen.py paspoort-aanvragen.txt
+```
+
+Ongeveer 2 tot 3 minuten per gemeente. Uitvoer in `web/data/paspoort/<istat>.html`; die map gaat naar `data/paspoort/` op de server. Het script meldt gemeenten zonder kantoor van de Agenzia delle Entrate: zoek die op via `https://www.agenziaentrate.gov.it/portale/trova-ufficio?_uffici_INSTANCE_pOyjnq5jtIuP_PARAM_PROVINCIA=<PV>&_uffici_INSTANCE_pOyjnq5jtIuP_PARAM_COMUNE=<codice catastale>&_uffici_INSTANCE_pOyjnq5jtIuP_PARAM_SERVIZI=SF&_uffici_INSTANCE_pOyjnq5jtIuP_mvcPath=%2Fuffici.jsp&p_p_id=uffici_INSTANCE_pOyjnq5jtIuP` (SC in plaats van SF voor het kadaster) en vul `config/agenzia_entrate.json` aan.
+
+Code: `pipeline/paspoort.py` (rekenen), `pipeline/paspoort_html.py` (pagina), `pipeline/paspoort_aanvragen.py` (batch), `web/paspoort.php` (aanvragen), aanvragenlijst in `web/statistiek.php`. Voorbeeld: `docs/paspoort-castana.html`.
+
 ## Wat er in de tabel staat
 
 Per comune onder meer: naam, provincie, regio, middelpunt, inwoners, hoogte, en deze indicatoren:
