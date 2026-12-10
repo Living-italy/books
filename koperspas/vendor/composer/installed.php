@@ -1,0 +1,41 @@
+<?php return array(
+    'root' => array(
+        'name' => 'stefsmulders/koperspas',
+        'pretty_version' => 'dev-claude/eager-fermi-qcura0',
+        'version' => 'dev-claude/eager-fermi-qcura0',
+        'reference' => 'd0065a1fdea35692ae419158c6ed7e5b5ff0c073',
+        'type' => 'project',
+        'install_path' => __DIR__ . '/../../',
+        'aliases' => array(),
+        'dev' => false,
+    ),
+    'versions' => array(
+        'erusev/parsedown' => array(
+            'pretty_version' => '1.8.0',
+            'version' => '1.8.0.0',
+            'reference' => '96baaad00f71ba04d76e45b4620f54d3beabd6f7',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../erusev/parsedown',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'phpmailer/phpmailer' => array(
+            'pretty_version' => 'v6.12.0',
+            'version' => '6.12.0.0',
+            'reference' => 'd1ac35d784bf9f5e61b424901d5a014967f15b12',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../phpmailer/phpmailer',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'stefsmulders/koperspas' => array(
+            'pretty_version' => 'dev-claude/eager-fermi-qcura0',
+            'version' => 'dev-claude/eager-fermi-qcura0',
+            'reference' => 'd0065a1fdea35692ae419158c6ed7e5b5ff0c073',
+            'type' => 'project',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+    ),
+);

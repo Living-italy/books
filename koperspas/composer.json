@@ -1,0 +1,14 @@
+{
+    "name": "stefsmulders/koperspas",
+    "description": "Koperspas Italie",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "phpmailer/phpmailer": "^6.9",
+        "erusev/parsedown": "^1.7"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "platform": { "php": "8.2.0" }
+    }
+}
